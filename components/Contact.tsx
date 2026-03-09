@@ -1,23 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Github, Linkedin } from "lucide-react";
 import Button from "./ui/Button";
 
 export default function Contact() {
   const prefersReducedMotion = useReducedMotion();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
 
   return (
     <section id="contact" className="relative bg-black py-24 sm:py-32">
@@ -46,84 +35,15 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-center mb-16"
+          className="text-center mb-8"
         >
-          <a
-            href="mailto:nirviks16@gmail.com"
-            className="font-mono text-lg sm:text-xl text-gold hover:text-white transition-colors duration-300 underline underline-offset-4 decoration-gold-dim hover:decoration-gold"
-          >
+          <Button variant="primary" href="mailto:nirviks16@gmail.com">
+            Get in Touch
+          </Button>
+          <p className="font-mono text-sm text-muted mt-4">
             nirviks16@gmail.com
-          </a>
+          </p>
         </motion.div>
-
-        {/* Contact Form */}
-        <motion.form
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          action="https://formspree.io/f/placeholder"
-          method="POST"
-          className="max-w-xl mx-auto space-y-6"
-        >
-          <div>
-            <label
-              htmlFor="name"
-              className="block font-mono text-xs tracking-[0.15em] uppercase text-muted mb-2"
-            >
-              Name
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              className="w-full bg-surface border border-border rounded-sm px-4 py-3 font-mono text-sm text-white placeholder:text-muted/50 focus:outline-none focus:border-gold transition-colors duration-300"
-              placeholder="Your name"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="email"
-              className="block font-mono text-xs tracking-[0.15em] uppercase text-muted mb-2"
-            >
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              className="w-full bg-surface border border-border rounded-sm px-4 py-3 font-mono text-sm text-white placeholder:text-muted/50 focus:outline-none focus:border-gold transition-colors duration-300"
-              placeholder="you@example.com"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="message"
-              className="block font-mono text-xs tracking-[0.15em] uppercase text-muted mb-2"
-            >
-              Message
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              required
-              rows={5}
-              className="w-full bg-surface border border-border rounded-sm px-4 py-3 font-mono text-sm text-white placeholder:text-muted/50 focus:outline-none focus:border-gold transition-colors duration-300 resize-none"
-              placeholder="Tell us about your project or inquiry..."
-            />
-          </div>
-          <div className="text-center pt-2">
-            <Button variant="primary">Send Message</Button>
-          </div>
-        </motion.form>
 
         {/* Social Links */}
         <motion.div

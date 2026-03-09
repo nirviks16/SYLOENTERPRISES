@@ -43,18 +43,17 @@ export const metadata: Metadata = {
     description: "Crafting products that matter, for people who demand more.",
     url: "https://syloenterprise.com",
     siteName: "SYLO ENTERPRISE",
-    images: [{ url: "/images/og-image.png", width: 1200, height: 630 }],
+    images: [],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "SYLO ENTERPRISE",
     description: "Crafting products that matter.",
-    images: ["/images/og-image.png"],
+    images: [],
   },
   icons: {
     icon: "/favicon.svg",
-    apple: "/apple-touch-icon.png",
   },
   other: {
     "theme-color": "#05060A",

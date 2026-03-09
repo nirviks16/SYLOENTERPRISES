@@ -43,8 +43,8 @@ export default function Products() {
             name="StudioSync"
             tagline="Your studio. Fully in sync."
             description="A booking and business management platform built for independent beauty professionals. Say goodbye to Instagram DMs. Hello to seamless scheduling."
-            ctaText="Join the Waitlist"
-            ctaHref="#"
+            ctaText="Coming Soon"
+            ctaHref="mailto:nirviks16@gmail.com?subject=StudioSync%20Waitlist"
             isPulsing
             slideFrom="right"
           />
