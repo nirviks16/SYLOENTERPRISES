@@ -2,145 +2,80 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
-import Button from "./ui/Button";
-import ParallaxWrapper from "./ui/ParallaxWrapper";
+import { ArrowDown } from "lucide-react";
+import { EASE_OUT, Magnetic, goTo } from "./motion";
+import { MARQUEE } from "@/lib/site";
+
+const LINES = [
+  { text: "SYLO", className: "text-white" },
+  { text: "ENTERPRISE", className: "gold-text" },
+];
 
 export default function Hero() {
-  const prefersReducedMotion = useReducedMotion();
-
-  const fadeUp = (delay: number) =>
-    prefersReducedMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 24 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.6, ease: "easeOut" as const, delay },
-        };
+  const reduce = useReducedMotion();
+  const fade = (delay: number) => ({
+    initial: reduce ? false : { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 1, delay, ease: EASE_OUT },
+  });
 
   return (
-    <section
-      id="hero"
-      className="relative h-screen min-h-[600px] overflow-hidden bg-black flex items-center justify-center"
-    >
-      {/* Layer 0: Radial gradient (static) */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 0%, #1E3A5F 0%, #05060A 70%)",
-        }}
-      />
+    <section id="hero" data-sigil="hero" className="relative flex min-h-svh flex-col">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pb-16 pt-[44svh] sm:px-8 md:justify-center md:pb-24 md:pt-32">
+        <motion.p {...fade(0.05)} className="glass mb-6 inline-flex w-fit items-center gap-2.5 rounded-full py-1.5 pl-2 pr-4 font-mono text-[11px] uppercase tracking-[0.25em] text-white/80">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inset-0 animate-ping rounded-full bg-gold opacity-60" />
+            <span className="relative h-2 w-2 rounded-full bg-gold" />
+          </span>
+          Building the future of software
+        </motion.p>
 
-      {/* Layer 1: Dot grid (parallax 0.2x) */}
-      <ParallaxWrapper speed={0.2} className="absolute inset-0">
-        <div
-          className="w-full h-full opacity-[0.03]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, #C9A84C 1px, transparent 1px)",
-            backgroundSize: "30px 30px",
-            maskImage:
-              "radial-gradient(ellipse at 50% 50%, black 30%, transparent 70%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse at 50% 50%, black 30%, transparent 70%)",
-          }}
-        />
-      </ParallaxWrapper>
-
-      {/* Layer 2: Blurred orbs (parallax 0.4x) */}
-      <ParallaxWrapper speed={0.4} className="absolute inset-0">
-        <motion.div
-          className="absolute top-1/4 -left-20 w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] rounded-full bg-blue-deep opacity-30"
-          style={{ filter: "blur(80px)" }}
-          animate={
-            prefersReducedMotion
-              ? {}
-              : {
-                  x: [0, 20, -10, 0],
-                  y: [0, -15, 10, 0],
-                }
-          }
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: "easeInOut" as const,
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 -right-20 w-[250px] h-[250px] sm:w-[350px] sm:h-[350px] rounded-full bg-gold/15 opacity-50"
-          style={{ filter: "blur(80px)" }}
-          animate={
-            prefersReducedMotion
-              ? {}
-              : {
-                  x: [0, -15, 10, 0],
-                  y: [0, 10, -20, 0],
-                }
-          }
-          transition={{
-            duration: 25,
-            repeat: Infinity,
-            ease: "easeInOut" as const,
-          }}
-        />
-      </ParallaxWrapper>
-
-      {/* Layer 3: Text content (parallax 0.8x) */}
-      <ParallaxWrapper
-        speed={0.8}
-        className="relative z-10 text-center px-4"
-      >
-        <div className="max-w-3xl mx-auto">
-          {/* Eyebrow */}
-          <motion.p
-            {...fadeUp(0.3)}
-            className="font-mono text-xs sm:text-sm tracking-[0.3em] text-gold uppercase mb-6"
-          >
-            Building the Future of Software
-          </motion.p>
-
-          {/* Title */}
-          <motion.h1 {...fadeUp(0.5)} className="mb-2">
-            <span className="block font-display text-[clamp(5rem,14vw,12rem)] leading-[0.9] text-white">
-              SYLO
+        <h1 className="font-display leading-[0.86] tracking-wide">
+          {LINES.map((line, li) => (
+            <span key={line.text} className="block overflow-hidden">
+              <motion.span
+                className={`block text-[22vw] md:text-[13vw] xl:text-[188px] ${line.className}`}
+                initial={reduce ? false : { y: "105%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.9, delay: 0.1 + li * 0.08, ease: EASE_OUT }}
+              >
+                {line.text}
+              </motion.span>
             </span>
-            <span className="block font-display text-[clamp(5rem,14vw,12rem)] leading-[0.9] text-gold">
-              ENTERPRISE
-            </span>
-          </motion.h1>
+          ))}
+        </h1>
 
-          {/* Subtitle */}
-          <motion.p
-            {...fadeUp(0.7)}
-            className="font-body italic text-muted text-lg sm:text-xl max-w-lg mx-auto mt-6 mb-10"
-          >
-            Crafting products that matter, for people who demand more.
-          </motion.p>
+        <motion.p {...fade(0.45)} className="mt-6 max-w-md font-body text-xl italic text-white/70 sm:text-2xl">
+          Crafting products that matter, for people who demand more.
+        </motion.p>
 
-          {/* Buttons */}
-          <motion.div
-            {...fadeUp(0.9)}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <Button variant="primary" href="#products">
-              Explore Products
-            </Button>
-            <Button variant="ghost" href="#founder">
-              Meet the Founder
-            </Button>
-          </motion.div>
+        <motion.div {...fade(0.6)} className="mt-9 flex flex-wrap items-center gap-3">
+          <Magnetic>
+            <a href="#products" onClick={(e) => (e.preventDefault(), goTo("#products"))} className="btn btn-gold">
+              Explore products
+            </a>
+          </Magnetic>
+          <a href="#work" onClick={(e) => (e.preventDefault(), goTo("#work"))} className="btn btn-ghost">
+            See our work <ArrowDown className="h-4 w-4" />
+          </a>
+        </motion.div>
+      </div>
+
+      {/* Marquee */}
+      <div className="relative overflow-hidden border-y border-white/[0.06] bg-black/70 py-5">
+        <div className="marquee flex w-max">
+          {[0, 1].map((k) => (
+            <div key={k} className="flex shrink-0 items-center" aria-hidden={k === 1}>
+              {[...MARQUEE, ...MARQUEE].map((m, i) => (
+                <span key={i} className="flex items-center font-display text-3xl tracking-wider text-white/80 sm:text-4xl">
+                  <span className="px-6">{m}</span>
+                  <span className="text-lg text-gold">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
-      </ParallaxWrapper>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
-        animate={prefersReducedMotion ? {} : { y: [0, 8, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <ChevronDown className="text-muted w-6 h-6" />
-      </motion.div>
+      </div>
     </section>
   );
 }

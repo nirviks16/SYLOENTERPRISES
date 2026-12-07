@@ -1,77 +1,41 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Github, Linkedin } from "lucide-react";
-import Button from "./ui/Button";
+import { ArrowUpRight, Github, Linkedin } from "lucide-react";
+import { Fade, Magnetic, Rise } from "./motion";
+import { CONTACT } from "@/lib/site";
 
 export default function Contact() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
-    <section id="contact" className="relative bg-black py-24 sm:py-32">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Headline */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="font-display text-[clamp(3rem,10vw,8rem)] text-white leading-none mb-6">
-            Let&apos;s Build
-            <br />
-            Something.
-          </h2>
-          <p className="font-body text-muted text-lg sm:text-xl max-w-lg mx-auto">
+    <section id="contact" data-sigil="close" className="relative flex min-h-[90svh] items-center py-24 sm:py-36">
+      <div className="mx-auto w-full max-w-7xl px-5 text-center sm:px-8">
+        <h2 className="font-display text-[20vw] leading-[0.84] text-white sm:text-[11rem] lg:text-[13rem]">
+          <Rise>Let&apos;s build</Rise>
+          <Rise delay={0.08}>
+            <span className="gold-text">something.</span>
+          </Rise>
+        </h2>
+        <Fade delay={0.15}>
+          <p className="mx-auto mt-8 max-w-lg font-body text-xl text-white/70">
             Have a question, partnership idea, or press inquiry? Reach out.
           </p>
-        </motion.div>
-
-        {/* Email CTA */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-center mb-8"
-        >
-          <Button variant="primary" href="mailto:nirviks16@gmail.com">
-            Get in Touch
-          </Button>
-          <p className="font-mono text-sm text-muted mt-4">
-            nirviks16@gmail.com
-          </p>
-        </motion.div>
-
-        {/* Social Links */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex items-center justify-center gap-6 mt-16"
-        >
-          <a
-            href="https://github.com/nirviks16"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted hover:text-gold transition-colors duration-300"
-            aria-label="GitHub"
-          >
-            <Github size={22} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/nirvik-sharma/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted hover:text-gold transition-colors duration-300"
-            aria-label="LinkedIn"
-          >
-            <Linkedin size={22} />
-          </a>
-        </motion.div>
+          <div className="mt-10 flex justify-center">
+            <Magnetic>
+              <a href={`mailto:${CONTACT.email}`} className="btn btn-gold !px-8 !py-5 !text-sm">
+                Get in touch <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </Magnetic>
+          </div>
+          <p className="mt-5 font-mono text-sm text-white/50">{CONTACT.email}</p>
+          <div className="mt-12 flex items-center justify-center gap-3">
+            <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-white/60 transition-colors hover:border-gold hover:text-gold" aria-label="GitHub">
+              <Github size={18} />
+            </a>
+            <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-white/60 transition-colors hover:border-gold hover:text-gold" aria-label="LinkedIn">
+              <Linkedin size={18} />
+            </a>
+          </div>
+        </Fade>
       </div>
     </section>
   );

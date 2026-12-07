@@ -1,15 +1,16 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import Button from "./ui/Button";
+import { goTo } from "./motion";
+import { CONTACT } from "@/lib/site";
 
 const navLinks = [
   { label: "Products", href: "#products" },
+  { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
   { label: "Founder", href: "#founder" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export default function Nav() {
@@ -17,95 +18,69 @@ export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    if (menuOpen) {
-      document.body.classList.add("menu-open");
-    } else {
-      document.body.classList.remove("menu-open");
-    }
+    document.body.classList.toggle("menu-open", menuOpen);
     return () => document.body.classList.remove("menu-open");
   }, [menuOpen]);
 
-  const handleNavClick = (href: string) => {
+  const handleNavClick = (e: React.MouseEvent, href: string) => {
+    e.preventDefault();
     setMenuOpen(false);
-    const id = href.replace("#", "");
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
+    goTo(href);
   };
 
   return (
     <>
-      <motion.nav
+      <motion.header
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-dark/80 backdrop-blur-md border-b border-border"
-            : "bg-transparent"
-        }`}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
-          {/* Logo */}
-          <a
-            href="#hero"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick("#hero");
-            }}
-            className="font-display text-xl sm:text-2xl tracking-wider"
-          >
+        <nav
+          className={`mx-auto flex max-w-7xl items-center justify-between rounded-full py-2 pl-5 pr-2 transition-all duration-500 ${
+            scrolled || menuOpen ? "glass-blur" : "border border-transparent"
+          }`}
+        >
+          <a href="#hero" onClick={(e) => handleNavClick(e, "#hero")} className="font-display text-2xl tracking-wider">
             <span className="text-white">SYLO</span>
             <span className="text-gold">ENTERPRISE</span>
           </a>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(link.href);
-                }}
-                className="relative font-mono text-xs tracking-[0.15em] uppercase text-muted hover:text-gold transition-colors duration-300 group"
+                onClick={(e) => handleNavClick(e, link.href)}
+                className="group relative font-mono text-xs uppercase tracking-[0.15em] text-white/60 transition-colors duration-300 hover:text-gold"
               >
                 {link.label}
-                <span className="absolute left-0 -bottom-1 w-0 h-[1px] bg-gold group-hover:w-full transition-all duration-300" />
+                <span className="absolute -bottom-1 left-0 h-px w-0 bg-gold transition-all duration-300 group-hover:w-full" />
               </a>
             ))}
-            <Button
-              variant="ghost"
-              href="#contact"
-              onClick={() => handleNavClick("#contact")}
-            >
-              Get in Touch
-            </Button>
+            <a href="#contact" onClick={(e) => handleNavClick(e, "#contact")} className="btn btn-gold !min-h-[42px] !px-5 !py-2.5">
+              Get in touch
+            </a>
           </div>
 
-          {/* Mobile Hamburger */}
           <button
-            className="md:hidden flex items-center justify-center w-11 h-11 text-white"
+            className="flex h-11 w-11 items-center justify-center text-white md:hidden"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
-        </div>
-      </motion.nav>
+        </nav>
+      </motion.header>
 
-      {/* Mobile Overlay */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -113,41 +88,33 @@ export default function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 bg-black/95 z-40 flex flex-col items-center justify-center gap-8"
+            className="fixed inset-0 z-40 flex flex-col justify-center gap-2 bg-black/95 px-8 md:hidden"
             role="dialog"
             aria-modal="true"
           >
-            {navLinks.map((link, i) => (
+            {[...navLinks, { label: "Contact", href: "#contact" }].map((link, i) => (
               <motion.a
                 key={link.href}
                 href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(link.href);
-                }}
-                initial={{ opacity: 0, y: 20 }}
+                onClick={(e) => handleNavClick(e, link.href)}
+                initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 20 }}
-                transition={{ duration: 0.3, delay: i * 0.1 }}
-                className="font-display text-4xl text-white hover:text-gold transition-colors duration-300"
+                transition={{ duration: 0.45, delay: 0.05 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="font-display text-6xl text-white transition-colors duration-300 hover:text-gold"
               >
                 {link.label}
               </motion.a>
             ))}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.3, delay: navLinks.length * 0.1 }}
+            <motion.a
+              href={`mailto:${CONTACT.email}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+              className="mt-8 font-mono text-sm text-gold"
             >
-              <Button
-                variant="primary"
-                href="#contact"
-                onClick={() => handleNavClick("#contact")}
-              >
-                Get in Touch
-              </Button>
-            </motion.div>
+              {CONTACT.email}
+            </motion.a>
           </motion.div>
         )}
       </AnimatePresence>

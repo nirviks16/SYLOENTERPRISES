@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Bebas_Neue, Cormorant_Garamond, Space_Mono } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
-import Cursor from "@/components/ui/Cursor";
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -30,11 +29,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://syloenterprise.com"),
   title: "SYLO ENTERPRISE | Software That Matters",
   description:
-    "SYLO ENTERPRISE builds polished, user-first software products. Makers of Fruitful and StudioSync.",
+    "SYLO ENTERPRISE builds polished, user-first software products. Makers of StudioSync and SYLO AI.",
   keywords: [
     "SYLO ENTERPRISE",
-    "Fruitful",
     "StudioSync",
+    "SYLO AI",
     "Nirvik Sharma",
     "software company",
   ],
@@ -77,7 +76,6 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Cursor />
         <Nav />
         <main>{children}</main>
       </body>

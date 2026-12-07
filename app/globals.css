@@ -13,18 +13,6 @@
   --color-muted: #6B6E7A;
 }
 
-/* Grain/noise overlay */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -73,8 +61,110 @@ body.menu-open {
   overflow: hidden;
 }
 
-/* Custom cursor hide */
-body.custom-cursor,
-body.custom-cursor * {
-  cursor: none !important;
+.gold-text {
+  background: linear-gradient(100deg, #8a6d2c, #e8cf86 35%, #c9a84c 60%, #f6e7b8 85%, #a8872f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.glass {
+  background: rgba(12, 14, 20, 0.86);
+  border: 1px solid rgba(240, 237, 232, 0.08);
+}
+/* Blur only on the small nav bar; large blurred areas over the live 3D canvas are expensive. */
+.glass-blur {
+  background: rgba(10, 12, 18, 0.7);
+  border: 1px solid rgba(240, 237, 232, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Buttons: fill wipes up on hover */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 999px;
+  padding: 0.95rem 1.7rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.45s cubic-bezier(0.76, 0, 0.24, 1), box-shadow 0.4s;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(101%);
+  border-radius: inherit;
+  background: #f0ede8;
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.btn:hover::before {
+  transform: translateY(0);
+}
+.btn:focus-visible {
+  outline: 2px solid #c9a84c;
+  outline-offset: 3px;
+}
+.btn-gold {
+  background: linear-gradient(100deg, #b8953e, #e2c67a 55%, #c9a84c);
+  color: #05060a;
+  box-shadow: 0 10px 44px -14px rgba(201, 168, 76, 0.8);
+}
+.btn-ghost {
+  border: 1px solid rgba(240, 237, 232, 0.25);
+  color: #f0ede8;
+}
+.btn-ghost:hover {
+  color: #05060a;
+}
+
+/* Card border that lights up under the pointer (--mx/--my set from JS) */
+.spot {
+  position: relative;
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), #c9a84c, transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 2;
+}
+.spot:hover::before {
+  opacity: 1;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+
